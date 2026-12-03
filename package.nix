@@ -73,10 +73,14 @@ my-python.pkgs.buildPythonApplication rec {
 
   postInstall = ''
     mkdir -p $out/docs/algorithms
+    mkdir -p $out/docs/demo_webshop_orders
     mkdir -p $out/assets
+    mkdir -p $out/data
 
     cp -r $src/docs/algorithms/* $out/docs/algorithms
+    cp -r $src/docs/demo_webshop_orders/* $out/docs/demo_webshop_orders
     cp -r $src/assets/* $out/assets
+    cp -r $src/data/* $out/data
   '';
 
 }

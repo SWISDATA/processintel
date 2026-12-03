@@ -15,6 +15,7 @@ from app.ui.inductive_miner_ui.inductive_miner_controller import (
 
 DOCS_DIR = getenv("PROCESSINTEL_DOCS_DIR", "docs")
 ASSETS_DIR = getenv("PROCESSINTEL_ASSETS_DIR", "assets")
+DATA_DIR = getenv("PROCESSINTEL_DATA_DIR", "data")
 
 # colon_substitute is used to replace the colon in event names to make them compatible with graphviz.
 colon_substitute = "___"
@@ -33,6 +34,65 @@ import_file_types_mapping = {
 # List of all allowed file extensions.
 import_file_suffixes = [
     suffix for suffixes in import_file_types_mapping.values() for suffix in suffixes
+]
+
+# DEMO DATASET CONFIGURATIONS
+# ---------------------------
+
+# The path of the demo dataset file.
+demo_dataset_path = f"{DATA_DIR}/demo_webshop_orders/demo_webshop_orders.csv"
+# The paths of the documentation files of the demo dataset: the description, the statistics and the exploration tips.
+demo_dataset_description_path = (
+    f"{DOCS_DIR}/demo_webshop_orders/demo_webshop_orders_description.md"
+)
+demo_dataset_statistics_path = (
+    f"{DOCS_DIR}/demo_webshop_orders/demo_webshop_orders_statistics.md"
+)
+demo_dataset_exploration_path = (
+    f"{DOCS_DIR}/demo_webshop_orders/demo_webshop_orders_exploration.md"
+)
+# The steps of the demo dataset process. Each step has a description file, a wireframe of the screen where its events are created,
+# an example order and the activities of the step. The events of the example order are shown as resulting rows in the event log.
+demo_dataset_process_steps = [
+    (
+        f"{DOCS_DIR}/demo_webshop_orders/process/1_order.md",
+        f"{DOCS_DIR}/demo_webshop_orders/wireframes/1_order.png",
+        "ORD-1018",
+        ["Order Received"],
+    ),
+    (
+        f"{DOCS_DIR}/demo_webshop_orders/process/2_payment.md",
+        f"{DOCS_DIR}/demo_webshop_orders/wireframes/2_payment.png",
+        "ORD-1018",
+        ["Verify Payment", "Contact Customer", "Update Payment Details"],
+    ),
+    (
+        f"{DOCS_DIR}/demo_webshop_orders/process/3_warehouse.md",
+        f"{DOCS_DIR}/demo_webshop_orders/wireframes/3_warehouse.png",
+        "ORD-1018",
+        [
+            "Check Stock",
+            "Reserve Items",
+            "Order from Supplier",
+            "Receive Goods",
+            "Inspect Goods",
+            "Pick Items",
+            "Pack Order",
+            "Send Invoice",
+        ],
+    ),
+    (
+        f"{DOCS_DIR}/demo_webshop_orders/process/4_shipping.md",
+        f"{DOCS_DIR}/demo_webshop_orders/wireframes/4_shipping.png",
+        "ORD-1018",
+        ["Create Shipping Label", "Ship Standard", "Ship Express", "Deliver Package"],
+    ),
+    (
+        f"{DOCS_DIR}/demo_webshop_orders/process/5_after_delivery.md",
+        f"{DOCS_DIR}/demo_webshop_orders/wireframes/5_after_delivery.png",
+        "ORD-1018",
+        ["Confirm Receipt", "Request Return", "Issue Refund", "Close Order"],
+    ),
 ]
 
 # GRAPH EXPORT CONFIGURATIONS

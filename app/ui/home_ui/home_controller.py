@@ -1,6 +1,7 @@
 import streamlit as st
 from app.analysis.detection_model import DetectionModel
 from app.analysis.predictions_model import PredictionModel
+from app.config import demo_dataset_path
 from app.converters.csv_to_xes_converter import CsvToXesConverter
 from app.converters.xes_to_csv_converter import XesToCsvConverter
 from app.exceptions.io_exceptions import (
@@ -11,6 +12,23 @@ from app.io_operations.export_operations import ExportOperations
 from app.io_operations.import_operations import ImportOperations
 from app.logger import get_logger
 from app.ui.base_ui.base_controller import BaseController
+
+
+@st.cache_data
+def load_demo_dataset(path: str) -> bytes:
+    """Reads the demo dataset file. The result is cached to avoid reading the file at every rerun.
+
+    Parameters
+    ----------
+    path : str
+        Path to the demo dataset file.
+
+    Returns
+    -------
+    bytes
+        The demo dataset file as bytes.
+    """
+    return ImportOperations().read_file_binary(path)
 
 
 class HomeController(BaseController):
@@ -155,6 +173,24 @@ class HomeController(BaseController):
                 return
 
             st.session_state.df = df
+
+    def set_demo_df(self):
+        """Loads the demo dataset and stores the dataframe in the session state."""
+        try:
+            st.session_state.df = self.import_model.read_csv(demo_dataset_path, ",")
+        except Exception as e:
+            self.logger.exception(e)
+            st.session_state.error = f"Could not load the demo data set: {str(e)}"
+
+    def get_demo_dataset(self) -> bytes:
+        """Returns the content of the demo dataset file.
+
+        Returns
+        -------
+        bytes
+            The demo dataset file as bytes.
+        """
+        return load_demo_dataset(demo_dataset_path)
 
     def convert_csv_to_xes(
         self,
@@ -439,6 +475,7 @@ class HomeController(BaseController):
         selected_view.display_file_upload(self.supported_file_types)
         if self.uploaded_file is not None:
             self.process_file(selected_view)
+        selected_view.display_demo_dataset()
         selected_view.display_file_converter()
 
         selected_view.display_disclaimer()

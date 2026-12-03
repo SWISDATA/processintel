@@ -10,6 +10,9 @@ from app.ui.algorithm_explanation_ui.algorithm_explanation_controller import (
 from app.ui.column_selection_ui.column_selection_controller import (
     ColumnSelectionController,
 )
+from app.ui.dataset_explanation_ui.dataset_explanation_controller import (
+    DatasetExplanationController,
+)
 from app.ui.export_ui.export_controller import ExportController
 from app.ui.home_ui.home_controller import HomeController
 
@@ -34,3 +37,5 @@ elif st.session_state.page == "Export":
     ExportController().start()
 elif st.session_state.page == "Documentation":
     AlgorithmExplanationController().start()
+elif st.session_state.page == "DatasetExplanation":
+    DatasetExplanationController().start()
